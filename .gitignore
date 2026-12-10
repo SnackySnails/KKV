@@ -55,3 +55,7 @@ pgdata/
 .DS_Store
 Thumbs.db
 Desktop.ini
+
+# learning sources
+learning_source_be.md
+learning_source_fe.md
