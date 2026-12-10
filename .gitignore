@@ -1,0 +1,57 @@
+# SECRETS & ENVIRONMENT VARIABLES (CRITICAL)
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+!.env.example
+
+# BACKEND (Python / FastAPI / Alembic)
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments (created locally on each machine)
+.venv/
+venv/
+env/
+
+# Test, linter, and cache directories
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Local database files (if created for testing)
+*.db
+*.sqlite3
+
+# FRONTEND (Node.js / Vite / React / TS)
+node_modules/
+dist/
+dist-ssr/
+build/
+.vite/
+*.tsbuildinfo
+
+# Package manager debug logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# DOCKER & LOCAL DATA
+pgdata/
+
+# IDEs & CODE EDITORS
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.swp
+*.swo
+
+# OS-GENERATED FILES (macOS / Windows)
+.DS_Store
+Thumbs.db
+Desktop.ini
