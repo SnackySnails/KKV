@@ -11,7 +11,7 @@ import {
   Mountain,
   Clock,
 } from "lucide-react";
-import { Button } from "../components/ui/Button";
+import { Button } from "../components/ui/button";
 import {
   Card,
   CardHeader,
@@ -20,7 +20,7 @@ import {
   CardDescription,
   CardAction,
   CardContent,
-} from "../components/ui/Card";
+} from "../components/ui/card";
 
 function App() {
   const [bookmarked, setBookmarked] = useState(false);
