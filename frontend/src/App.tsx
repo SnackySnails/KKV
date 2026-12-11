@@ -1,16 +1,22 @@
-import { useState } from "react";
+import { Route } from "react-router-dom";
 import "./App.css";
-import Header from "./components/layout/Header";
-import Sidebar from "./components/layout/Sidebar";
 import AppShell from "./components/layout/AppShell";
+import DashboardPage from "./pages/DashboardPage";
+import ClientsPage from "./pages/ClientsPage";
+import CalendarPage from "./pages/CalendarPage";
+import InvoicesPage from "./pages/InvoicesPage";
+import { Routes } from "react-router-dom";
 
 function App() {
   return (
-    <div className="bg-gray-300 grid grid-cols-[240px_1fr] grid-rows-[64px_1fr] h-screen">
-      <Sidebar className="bg-white border-r-3 row-span-2 rounded-bl-xl"/>
-      <Header className="p-5 bg-white border-b-3 flex items-center gap-2" />
-      <AppShell className="bg-slate-50 flex items-center justify-center"/>
-    </div>
+    <Routes>
+      <Route path="/" element={<AppShell />}>
+        <Route index element={<DashboardPage />} />
+        <Route path="clients" element={<ClientsPage />} />
+        <Route path="calendar" element={<CalendarPage />} />
+        <Route path="invoices" element={<InvoicesPage />} />
+      </Route>
+    </Routes>
   );
 }
 
