@@ -1,3 +1,3 @@
 export default function DashboardPage() {
-    return <>Dashboard</>
+    return <main id="dashboard-page" className="p-5">Dashboard</main>
 }

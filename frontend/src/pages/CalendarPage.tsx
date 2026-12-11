@@ -1,3 +1,3 @@
 export default function CalendarPage() {
-    return <>Calendar</>
+    return <main id="calendar-page" className="p-5">Calendar</main>
 }

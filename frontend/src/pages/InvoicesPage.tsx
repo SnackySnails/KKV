@@ -1,3 +1,3 @@
 export default function InvoicesPage() {
-    return <>Invoices</>
+  return <main id="invoices-page" className="p-5">Invoices</main>;
 }
