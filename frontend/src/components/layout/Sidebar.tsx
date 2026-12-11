@@ -6,7 +6,16 @@ import {
 } from "lucide-react";
 import { NavLink } from "react-router-dom";
 
+
+
 export default function Sidebar({ className = "" }) {
+  const navItems = [
+    { name: "Áttekintés", path: "/", icon: HomeIcon },
+    { name: "Ügyfelek", path: "/clients", icon: CostumersIcon },
+    { name: "Naptár", path: "/calendar", icon: CalendarIcon },
+    { name: "Számlák", path: "/invoices", icon: ReceiptIcon },
+  ];
+
   return (
     <>
       <nav className={className}>
@@ -14,26 +23,13 @@ export default function Sidebar({ className = "" }) {
           SAAS
         </div>
         <ul className="p-3">
-          <li className="flex gap-3 rounded-lg items-center p-3 bg-indigo-200 text-indigo-800 active:bg-indigo-300 active:text-indigo-900">
-            <NavLink to="/" >
-              <HomeIcon /> <span>Áttekintés</span>
-            </NavLink>
-          </li>
-          <li className="flex gap-3 rounded-lg items-center p-3">
-            <NavLink to="/clients">
-              <CostumersIcon /> <span>Ügyfelek</span>
-            </NavLink>
-          </li>
-          <li className="flex gap-3 rounded-lg items-center p-3">
-            <NavLink to="/calendar">
-              <CalendarIcon /> <span>Naptár</span>
-            </NavLink>
-          </li>
-          <li className="flex gap-3 rounded-lg items-center p-3">
-            <NavLink to="/invoices">
-              <ReceiptIcon /> <span>Számlák</span>
-            </NavLink>
-          </li>
+          {navItems.map((item) => (
+            <li className="rounded-lg items-center mt-2" key={item.path}>
+              <NavLink to={item.path} className={({ isActive }) => `flex gap-3 p-3 rounded-md ${isActive ? "bg-indigo-200 text-indigo-800" : "text-gray-700 hover:bg-gray-200"}`}>
+                <item.icon /> <span>{item.name}</span>
+              </NavLink>
+            </li>
+          ))}
         </ul>
       </nav>
     </>
