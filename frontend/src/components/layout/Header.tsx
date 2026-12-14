@@ -2,12 +2,32 @@ import {
   Bell as BellIcon,
   EllipsisVertical as EllipsisVerticalIcon,
   Search as SearchIcon,
+  Menu as MenuIcon,
 } from "lucide-react";
 
-export default function Header({ className = "" }) {
+export default function Header({
+  className = "",
+  isMobile,
+  isMobileMenuOpen,
+  setIsMobileMenuOpen,
+  
+}: {
+  className?: string;
+  isMobile?: boolean;
+  isMobileMenuOpen?: boolean,
+  setIsMobileMenuOpen?: Function;
+}) {
   return (
     <>
       <header className={className}>
+        {isMobile && setIsMobileMenuOpen != undefined && (
+          <button onClick={() => {
+            console.log
+            setIsMobileMenuOpen(!isMobileMenuOpen)}}>
+            <MenuIcon className="h-5 w-5" />
+          </button>
+        )}
+
         <div className="font-bold flex gap-2 items-center flex-1">
           Áttekintés{" "}
           <button className="p-1 w-fit rounded-md bg-gray-200">
