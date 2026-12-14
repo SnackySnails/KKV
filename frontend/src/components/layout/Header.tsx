@@ -5,6 +5,8 @@ import {
   Menu as MenuIcon,
 } from "lucide-react";
 
+import { Avatar, AvatarFallback, AvatarImage } from "../ui/avatar";
+
 export default function Header({
   className = "",
   isMobile,
@@ -52,11 +54,13 @@ export default function Header({
           <div className="notification-badge absolute top-1 right-2 bg-indigo-600 text-white rounded-full border-white border-2 w-3 h-3" />
           <BellIcon size={28} />
         </button>
-        <img
+        <Avatar className="h-10 w-10">
+          <AvatarImage
+            alt="Profile"
           src="https://images.unsplash.com/photo-1502685104226-ee32379fefbe?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1470&q=80"
-          alt="Profile"
-          className="h-10 w-10 rounded-full"
-        />
+          ></AvatarImage>
+          <AvatarFallback>JD</AvatarFallback>
+        </Avatar>
       </header>
     </>
   );
