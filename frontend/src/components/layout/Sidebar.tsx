@@ -1,47 +1,43 @@
 import {
   House as HomeIcon,
-  Users as CostumersIcon,
+  Users as CustomersIcon,
   Calendar as CalendarIcon,
   Receipt as ReceiptIcon,
 } from "lucide-react";
 import { NavLink } from "react-router-dom";
-import {
-  Sheet,
-  SheetContent,
-  SheetHeader,
-  SheetTitle,
-} from "../ui/sheet";
+import { Sheet, SheetContent, SheetHeader, SheetTitle } from "../ui/sheet";
 
 export default function Sidebar({
   className = "",
   isMobile,
   isMobileMenuOpen,
-  setIsMobileMenuOpen
+  setIsMobileMenuOpen,
 }: {
   className?: string;
   isMobile?: boolean;
-  isMobileMenuOpen?: boolean
-  setIsMobileMenuOpen? : Function
- 
+  isMobileMenuOpen?: boolean;
+  setIsMobileMenuOpen?: (value: boolean) => void;
 }) {
   const navItems = [
     { name: "Áttekintés", path: "/", icon: HomeIcon },
-    { name: "Ügyfelek", path: "/clients", icon: CostumersIcon },
+    { name: "Ügyfelek", path: "/clients", icon: CustomersIcon },
     { name: "Naptár", path: "/calendar", icon: CalendarIcon },
     { name: "Számlák", path: "/invoices", icon: ReceiptIcon },
   ];
 
-  if (isMobile && setIsMobileMenuOpen!= undefined) {
+  if (isMobile) {
     return (
       <nav>
-        <Sheet open={isMobileMenuOpen} onOpenChange={()=>setIsMobileMenuOpen(!isMobileMenuOpen)}>
-          <SheetContent side="left">
+        <Sheet open={isMobileMenuOpen} onOpenChange={setIsMobileMenuOpen}>
+          <SheetContent side="left" className="duration-300 ease-out">
             <SheetHeader>
-              <SheetTitle className="flex justify-center h-[64px] items-center text-lg! font-bold! text-purple-600!">SAAS</SheetTitle>
+              <SheetTitle>
+                <img className="h-15" src="./logo.svg" alt="logo" />
+              </SheetTitle>
             </SheetHeader>
 
             <ul className="p-3">
-              {navItems.map((item) => (
+              {navItems.map(({ icon: Icon, ...item }) => (
                 <li className="rounded-lg items-center mt-2" key={item.path}>
                   <NavLink
                     to={item.path}
@@ -49,7 +45,7 @@ export default function Sidebar({
                       `flex gap-3 p-3 rounded-md ${isActive ? "bg-indigo-200 text-indigo-800" : "text-gray-700 hover:bg-gray-200"}`
                     }
                   >
-                    <item.icon /> <span>{item.name}</span>
+                    <Icon /> <span>{item.name}</span>
                   </NavLink>
                 </li>
               ))}
@@ -63,8 +59,8 @@ export default function Sidebar({
   return (
     <>
       <nav className={className}>
-        <div className="flex justify-center h-[64px] items-center text-lg font-bold text-purple-600">
-          SAAS
+        <div className="flex h-[64px] items-center text-lg font-bold text-purple-600">
+          <img className="h-13 m-5" src="./logo.svg" alt="logo" />
         </div>
         <ul className="p-3">
           {navItems.map((item) => (

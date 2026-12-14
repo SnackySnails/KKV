@@ -12,20 +12,21 @@ export default function Header({
   isMobile,
   isMobileMenuOpen,
   setIsMobileMenuOpen,
-  
 }: {
   className?: string;
   isMobile?: boolean;
-  isMobileMenuOpen?: boolean,
-  setIsMobileMenuOpen?: Function;
+  isMobileMenuOpen?: boolean;
+  setIsMobileMenuOpen?: (value: boolean)=> void;
 }) {
   return (
     <>
       <header className={className}>
-        {isMobile && setIsMobileMenuOpen != undefined && (
-          <button onClick={() => {
-            console.log
-            setIsMobileMenuOpen(!isMobileMenuOpen)}}>
+        {isMobile && setIsMobileMenuOpen && (
+          <button
+            onClick={() => {
+              setIsMobileMenuOpen(!isMobileMenuOpen);
+            }}
+          >
             <MenuIcon className="h-5 w-5" />
           </button>
         )}
@@ -57,7 +58,7 @@ export default function Header({
         <Avatar className="h-10 w-10">
           <AvatarImage
             alt="Profile"
-          src="https://images.unsplash.com/photo-1502685104226-ee32379fefbe?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1470&q=80"
+            src="https://images.unsplash.com/photo-1502685104226-ee32379fefbe?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1470&q=80"
           ></AvatarImage>
           <AvatarFallback>JD</AvatarFallback>
         </Avatar>

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 320" width="860" height="320">
+  
+  <g id="cube-icon">
+    
+    <polygon points="160,28 286,100 160,172 34,100" fill="#463FB7" />
+
+    
+    <polygon points="34,116 152,184 152,312 34,244" fill="#463FB7" />
+    
+    <polygon points="78,141.5 152,184 152,256 78,213.5" fill="#9B97E4" />
+
+    
+    <polygon points="168,184 286,116 286,244 168,312" fill="#463FB7" />
+    
+    <polygon points="168,262 242,219.5 286,244 168,312" fill="#7872D4" />
+  </g>
+
+  
+  <text x="355" y="224" fill="#0E1525" font-family="Inter, -apple-system, BlinkMacSystemFont, &#39;Segoe UI&#39;, Roboto, Helvetica, Arial, sans-serif" font-size="168" font-weight="600" letter-spacing="-4">SaaS</text>
+</svg>
