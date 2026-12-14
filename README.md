@@ -1,13 +1,13 @@
 # KKV SaaS Platform
 
 An all-in-one SaaS platform for Hungarian small businesses (SMBs).  
-*Status: Early development*
+_Status: Early development (Sprint 1 — Database & Authentication API ready)._
 
 ---
 
 ## Current Tech Stack
 
-- **Backend:** Python 3.11+, FastAPI, Uvicorn, Pydantic Settings, SQLAlchemy
+- **Backend:** Python 3.11+, FastAPI, Uvicorn, Pydantic Settings, SQLAlchemy 2.0, Alembic, PyJWT, bcrypt
 - **Database:** PostgreSQL 16 (via Docker Compose)
 
 ---
@@ -21,17 +21,28 @@ KKV/
 ├── docker-compose.yml          # Local PostgreSQL 16 container
 ├── README.md
 └── backend/
+    ├── alembic/                # Database migrations
+    ├── alembic.ini             # Alembic configuration
     ├── requirements.txt        # Python dependencies
+    ├── README.md               # Backend-specific setup & API docs
     └── app/
         ├── __init__.py
-        ├── main.py             # FastAPI app, CORS config, /health endpoint
+        ├── main.py             # FastAPI app, CORS config, /health & routers
         ├── core/
         │   ├── __init__.py
-        │   └── config.py       # Settings loader (.env)
+        │   ├── config.py       # Settings loader (.env)
+        │   ├── database.py     # SQLAlchemy engine & session dependency
+        │   └── security.py     # Password hashing (bcrypt) & JWT helpers
         ├── models/
-        │   └── __init__.py     # Reserved for SQLAlchemy models
+        │   ├── __init__.py
+        │   ├── base.py         # SQLAlchemy DeclarativeBase
+        │   ├── user.py         # User model
+        │   ├── client.py       # Client (CRM) model
+        │   ├── calendar_event.py # CalendarEvent model
+        │   └── invoice.py      # Invoice model
         └── modules/
-            └── __init__.py     # Reserved for feature modules
+            ├── __init__.py
+            └── auth/           # Authentication module (register & login)
 ```
 
 ---
@@ -49,8 +60,8 @@ KKV/
 ### 1. Clone & Configure Environment
 
 ```bash
-git clone <your-repo-url>
-cd kkv-saas
+git clone https://github.com/SnackySnails/KKV.git
+cd KKV
 cp .env.example .env
 ```
 
@@ -74,29 +85,34 @@ docker ps
 cd backend
 
 # Create and activate a virtual environment
-python3 -m venv .venv
+python -m venv .venv
 source .venv/bin/activate          # macOS / Linux
 # .venv\Scripts\Activate.ps1       # Windows (PowerShell)
 
 # Install dependencies
 pip install -r requirements.txt
 
+# Apply database migrations
+alembic upgrade head
+
 # Start the development server
 uvicorn app.main:app --reload
 ```
+
+For detailed backend documentation (database schema, migrations, API endpoints), see [`backend/README.md`](backend/README.md).
 
 ---
 
 ## Available Local URLs
 
-| Endpoint | URL | Description |
-| :--- | :--- | :--- |
+| Endpoint         | URL                            | Description                              |
+| :--------------- | :----------------------------- | :--------------------------------------- |
 | **Health Check** | `http://localhost:8000/health` | Verifies API and PostgreSQL connectivity |
-| **Swagger UI** | `http://localhost:8000/docs` | Interactive API documentation |
+| **Swagger UI**   | `http://localhost:8000/docs`   | Interactive API documentation            |
 
 ---
 
 ## Git Workflow
 
-- Create a feature branch from `main` using the Jira ticket ID (e.g. `feat/s1-b1-backend-setup`).
-- Open a Pull Request to merge back into `main` once the ticket's Acceptance Criteria are met.
+- Create a feature branch from `development` using the Jira ticket ID (e.g. `feat/s1-b4-auth-me`).
+- Open a Pull Request to merge back into `development` once the ticket's Acceptance Criteria are met.
