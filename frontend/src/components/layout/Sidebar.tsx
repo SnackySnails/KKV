@@ -3,6 +3,7 @@ import {
   Users as CustomersIcon,
   Calendar as CalendarIcon,
   Receipt as ReceiptIcon,
+  LogIn as LoginIcon,
 } from "lucide-react";
 import { NavLink } from "react-router-dom";
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from "../ui/sheet";
@@ -23,6 +24,7 @@ export default function Sidebar({
     { name: "Ügyfelek", path: "/clients", icon: CustomersIcon },
     { name: "Naptár", path: "/calendar", icon: CalendarIcon },
     { name: "Számlák", path: "/invoices", icon: ReceiptIcon },
+    { name: "Login", path: "/login", icon: LoginIcon },
   ];
 
   if (isMobile) {

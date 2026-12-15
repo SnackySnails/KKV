@@ -40,9 +40,9 @@ Ensure the PostgreSQL Docker container is running from the repository root (`doc
 
 ```bash
 # 1. Create and activate virtual environment
-python3 -m venv .venv
-source .venv/bin/activate          # macOS / Linux
-# .venv\Scripts\Activate.ps1       # Windows (PowerShell)
+python -m venv .venv
+# source .venv/bin/activate          # macOS / Linux
+.venv\Scripts\Activate.ps1       # Windows (PowerShell)
 
 # 2. Install dependencies
 pip install -r requirements.txt
