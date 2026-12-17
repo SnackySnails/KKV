@@ -101,7 +101,7 @@ export default function LoginPage() {
                           {...field}
                           id={field.name}
                           aria-invalid={fieldState.invalid}
-                          placeholder="*******"
+                          placeholder="••••••••"
                           autoComplete="current-password"
                           type={showPassword ? "text" : "password"}
                           className="pr-10"
