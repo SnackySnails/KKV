@@ -1,8 +1,9 @@
 import { NavLink } from "react-router-dom";
-import * as z from "zod";
-import { useRegister } from "./useRegister";
-import { zodResolver } from "@hookform/resolvers/zod";
+import { useForm } from "react-hook-form";
 
+import { useRegister } from "./useRegister";
+import { AUTH_RULES } from "./auth.rules";
+import { PasswordInput } from "./PasswordInput";
 import {
   Card,
   CardContent,
@@ -11,39 +12,25 @@ import {
   CardHeader,
   CardTitle,
 } from "../../components/ui/card";
-
 import { Button } from "../../components/ui/button";
-import { Controller, useForm } from "react-hook-form";
-import { Eye, EyeOff } from "lucide-react";
-
-import {
-  Field,
-  FieldError,
-  FieldGroup,
-  FieldLabel,
-} from "../../components/ui/field";
-
 import { Input } from "../../components/ui/input";
-import { Separator } from "../../components/ui/separator";
-import { useState } from "react";
+import { Label } from "../../components/ui/label";
 
-const formSchema = z.object({
-  full_name: z.string().trim().min(1, "A név megadása kötelező."),
-  company_name: z
-    .string()
-    .optional(),
-  email: z.string().trim().min(1, "Az e-mail cím megadása kötelező."),
-  password: z
-    .string()
-    .min(8, "A jelszónak legalább 8 karakter hosszúnak kell lennie."),
-});
+interface RegisterFormValues {
+  full_name: string;
+  company_name: string;
+  email: string;
+  password: string;
+}
 
 export default function RegisterPage() {
-  const [showPassword, setShowPassword] = useState(false);
   const registerMutation = useRegister();
 
-  const form = useForm<z.infer<typeof formSchema>>({
-    resolver: zodResolver(formSchema),
+  const {
+    register,
+    handleSubmit,
+    formState: { errors },
+  } = useForm<RegisterFormValues>({
     defaultValues: {
       full_name: "",
       company_name: "",
@@ -52,163 +39,128 @@ export default function RegisterPage() {
     },
   });
 
-  function onSubmit(data: z.infer<typeof formSchema>) {
-    registerMutation.mutate(data);
+  function onSubmit(values: RegisterFormValues) {
+    registerMutation.mutate({
+      full_name: values.full_name.trim(),
+      company_name: values.company_name.trim() || undefined,
+      email: values.email.trim(),
+      password: values.password,
+    });
   }
 
   return (
-    <>
-      <main
-        id="login-page"
-        className="bg-slate-50 h-screen flex justify-center items-center px-4"
-      >
-        <Card className="w-full max-w-md">
-          <CardHeader>
-            <img src="/logo.svg" className="h-[50px]" alt="Logo" />
-            <Separator className="my-3" />
-            <CardTitle className="text-xl">Fiók létrehozása</CardTitle>
-            <CardDescription>
-              Hozza létre fiókját, és induljon el könnyedén.
-            </CardDescription>
-          </CardHeader>
-          <CardContent>
-            <form id="register-form" onSubmit={form.handleSubmit(onSubmit)}>
-              <FieldGroup>
-                <Controller
-                  name="full_name"
-                  control={form.control}
-                  render={({ field, fieldState }) => (
-                    <Field data-invalid={fieldState.invalid}>
-                      <FieldLabel htmlFor={field.name}>
-                        Teljes név <span className="text-destructive">*</span>
-                      </FieldLabel>
-                      <Input
-                        {...field}
-                        id={field.name}
-                        aria-invalid={fieldState.invalid}
-                        placeholder="Kovács Anna"
-                        autoComplete="off"
-                        type="text"
-                        
-                      />
+    <main
+      id="register-page"
+      className="flex min-h-screen items-center justify-center bg-slate-50 px-4"
+    >
+      <Card className="w-full max-w-md">
+        <CardHeader className="border-b pb-4">
+          <img src="/logo.svg" alt="Logo" className="mb-2 h-[50px] w-fit" />
+          <CardTitle className="text-xl">Fiók létrehozása</CardTitle>
+          <CardDescription>
+            Hozza létre fiókját, és induljon el könnyedén.
+          </CardDescription>
+        </CardHeader>
 
-                      {fieldState.invalid && (
-                        <FieldError errors={[fieldState.error]} />
-                      )}
-                    </Field>
-                  )}
-                />
-                <Controller
-                  name="company_name"
-                  control={form.control}
-                  render={({ field, fieldState }) => (
-                    <Field data-invalid={fieldState.invalid}>
-                      <FieldLabel htmlFor={field.name}>
-                        Vállalkozás neve
-                      </FieldLabel>
-                      <Input
-                        {...field}
-                        id={field.name}
-                        aria-invalid={fieldState.invalid}
-                        placeholder="Pelda Kft."
-                        autoComplete="off"
-                        type="text"
-                      />
+        <CardContent className="pt-6">
+          <form
+            id="register-form"
+            onSubmit={handleSubmit(onSubmit)}
+            className="space-y-4"
+          >
+            <div className="space-y-1.5">
+              <Label htmlFor="full_name">
+                Teljes név <span className="text-destructive">*</span>
+              </Label>
+              <Input
+                id="full_name"
+                type="text"
+                autoComplete="name"
+                placeholder="Kovács Anna"
+                aria-invalid={Boolean(errors.full_name)}
+                {...register("full_name", AUTH_RULES.fullName)}
+              />
+              {errors.full_name && (
+                <p role="alert" className="text-sm text-destructive">
+                  {errors.full_name.message}
+                </p>
+              )}
+            </div>
 
-                      {fieldState.invalid && (
-                        <FieldError errors={[fieldState.error]} />
-                      )}
-                    </Field>
-                  )}
-                />
-                <Controller
-                  name="email"
-                  control={form.control}
-                  render={({ field, fieldState }) => (
-                    <Field data-invalid={fieldState.invalid}>
-                      <FieldLabel htmlFor={field.name}>
-                        E-mail cím <span className="text-destructive">*</span>
-                      </FieldLabel>
-                      <Input
-                        {...field}
-                        id={field.name}
-                        aria-invalid={fieldState.invalid}
-                        placeholder="nev@cegem.hu"
-                        autoComplete="email"
-                        type="email"
-                        
-                      />
+            <div className="space-y-1.5">
+              <Label htmlFor="company_name">Vállalkozás neve</Label>
+              <Input
+                id="company_name"
+                type="text"
+                autoComplete="organization"
+                placeholder="Pelda Kft."
+                {...register("company_name")}
+              />
+            </div>
 
-                      {fieldState.invalid && (
-                        <FieldError errors={[fieldState.error]} />
-                      )}
-                    </Field>
-                  )}
-                />
-                <Controller
-                  name="password"
-                  control={form.control}
-                  render={({ field, fieldState }) => (
-                    <Field
-                      data-invalid={fieldState.invalid}
-                      className="relative"
-                    >
-                      <FieldLabel htmlFor={field.name}>
-                        Jelszó <span className="text-destructive">*</span>
-                      </FieldLabel>
-                      <div className="relative">
-                        <Input
-                          {...field}
-                          id={field.name}
-                          aria-invalid={fieldState.invalid}
-                          placeholder="••••••••"
-                          autoComplete="current-password"
-                          type={showPassword ? "text" : "password"}
-                          className="pr-10"
-                          
-                        />
-                        <div className="absolute right-1 top-1/2 h-8 w-8 -translate-y-1/2 ">
-                        <Button
-                          type="button"
-                          variant="ghost"
-                          size="icon"
-                          onClick={() => setShowPassword((prev) => !prev)}
-                          className="active:bg-transparent hover:bg-transparent cursor-pointer"
-                          aria-label={
-                            showPassword
-                              ? "Jelszó elrejtése"
-                              : "Jelszó megjelenítése"
-                          }
-                        >
-                          {showPassword ? (
-                            <EyeOff className="h-4 w-4" />
-                          ) : (
-                            <Eye className="h-4 w-4" />
-                          )}
-                        </Button>
-                        </div>
-                      </div>
+            <div className="space-y-1.5">
+              <Label htmlFor="email">
+                E-mail cím <span className="text-destructive">*</span>
+              </Label>
+              <Input
+                id="email"
+                type="email"
+                autoComplete="email"
+                placeholder="nev@cegem.hu"
+                aria-invalid={Boolean(errors.email)}
+                {...register("email", AUTH_RULES.email)}
+              />
+              {errors.email && (
+                <p role="alert" className="text-sm text-destructive">
+                  {errors.email.message}
+                </p>
+              )}
+            </div>
 
-                      {fieldState.invalid && (
-                        <FieldError errors={[fieldState.error]} />
-                      )}
-                    </Field>
-                  )}
-                />
-                <Button type="submit" className="w-full mt-5">
-                  Regisztráció
-                </Button>
-              </FieldGroup>
-            </form>
-          </CardContent>
-          <CardFooter>
-            <div className="mr-1">Már van fiókja?</div>
-            <NavLink to="/login" className="text-indigo-500">
-              Bejelentkezés
-            </NavLink>
-          </CardFooter>
-        </Card>
-      </main>
-    </>
+            <div className="space-y-1.5">
+              <Label htmlFor="password">
+                Jelszó <span className="text-destructive">*</span>
+              </Label>
+              <PasswordInput
+                id="password"
+                autoComplete="new-password"
+                placeholder="••••••••"
+                aria-invalid={Boolean(errors.password)}
+                {...register("password", AUTH_RULES.password)}
+              />
+              {errors.password && (
+                <p role="alert" className="text-sm text-destructive">
+                  {errors.password.message}
+                </p>
+              )}
+            </div>
+
+            {registerMutation.isError && (
+              <p role="alert" className="text-sm text-destructive">
+                A regisztráció sikertelen. Ellenőrizze az adatokat.
+              </p>
+            )}
+
+            <Button
+              type="submit"
+              className="w-full"
+              disabled={registerMutation.isPending}
+            >
+              {registerMutation.isPending ? "Regisztráció..." : "Regisztráció"}
+            </Button>
+          </form>
+        </CardContent>
+
+        <CardFooter className="gap-1 text-sm">
+          <span>Már van fiókja?</span>
+          <NavLink
+            to="/login"
+            className="font-medium text-indigo-600 hover:underline"
+          >
+            Bejelentkezés
+          </NavLink>
+        </CardFooter>
+      </Card>
+    </main>
   );
 }
