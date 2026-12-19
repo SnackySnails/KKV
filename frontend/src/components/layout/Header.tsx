@@ -72,7 +72,7 @@ export default function Header({
           <AvatarFallback>JD</AvatarFallback>
         </Avatar>
 
-        <Button variant="secondary" className="hover:bg-red-50 hover:text-red-600" onClick={logout}> <LogOut /> Kijelentkezés</Button>
+        <Button variant="secondary" className="py-3 hover:bg-red-50 hover:text-red-600" onClick={logout}> <LogOut /> {!isMobile && <span>Kijelentkezés</span>}</Button>
       </header>
     </>
   );
