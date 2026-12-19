@@ -7,12 +7,12 @@ import CalendarPage from "./features/calendar/CalendarPage";
 import InvoicesPage from "./features/invoices/InvoicesPage";
 import LoginPage from "./features/auth/LoginPage";
 import RegisterPage from "./features/auth/RegisterPage";
-import PrivateRoutes from "./features/auth/PrivateRoutes";
+import ProtectedRoute from "./features/auth/ProtectedRoute";
 
 function App() {
   return (
     <Routes>
-      <Route element={<PrivateRoutes />}>
+      <Route element={<ProtectedRoute />}>
         <Route path="/" element={<AppShell />}>
           <Route index element={<DashboardPage />} />
           <Route path="clients" element={<ClientsPage />} />
