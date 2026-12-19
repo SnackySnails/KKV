@@ -5,7 +5,11 @@ import {
   Menu as MenuIcon,
 } from "lucide-react";
 
+import { LogOut } from "lucide-react";
+
 import { Avatar, AvatarFallback, AvatarImage } from "../ui/avatar";
+import useAuth from "../../features/auth/AuthContext";
+import { Button } from "../ui/button";
 
 export default function Header({
   className = "",
@@ -17,18 +21,23 @@ export default function Header({
   isMobile?: boolean;
   isMobileMenuOpen?: boolean;
   setIsMobileMenuOpen?: (value: boolean)=> void;
-}) {
+}) 
+
+{
+
+  const {logout} = useAuth()
   return (
     <>
       <header className={className}>
         {isMobile && setIsMobileMenuOpen && (
-          <button
+          <Button
+            variant="secondary"
             onClick={() => {
               setIsMobileMenuOpen(!isMobileMenuOpen);
             }}
           >
             <MenuIcon className="h-5 w-5" />
-          </button>
+          </Button>
         )}
 
         <div className="font-bold flex gap-2 items-center flex-1">
@@ -62,6 +71,8 @@ export default function Header({
           ></AvatarImage>
           <AvatarFallback>JD</AvatarFallback>
         </Avatar>
+
+        <Button variant="secondary" className="hover:bg-red-50 hover:text-red-600" onClick={logout}> <LogOut /> Kijelentkezés</Button>
       </header>
     </>
   );
