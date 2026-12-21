@@ -31,9 +31,12 @@ export default function AppShell() {
     return (
       <>
         <div className="bg-slate-50 h-screen">
-          {isMobileMenuOpen && (
-            <Sidebar className="bg-white border-r-3 row-span-2 rounded-bl-xl" isMobile={isMobile} isMobileMenuOpen={isMobileMenuOpen} setIsMobileMenuOpen={setIsMobileMenuOpen}/>
-          )}
+          <Sidebar
+            className="bg-white border-r-3 row-span-2 rounded-bl-xl"
+            isMobile={isMobile}
+            isMobileMenuOpen={isMobileMenuOpen}
+            setIsMobileMenuOpen={setIsMobileMenuOpen}
+          />
           <Header className="p-5 bg-white border-b-3 flex items-center gap-2" isMobile={isMobile}  isMobileMenuOpen={isMobileMenuOpen} setIsMobileMenuOpen={setIsMobileMenuOpen}/>
           <Outlet />
         </div>
