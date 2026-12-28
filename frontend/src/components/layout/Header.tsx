@@ -3,39 +3,36 @@ import {
   EllipsisVertical as EllipsisVerticalIcon,
   Search as SearchIcon,
   Menu as MenuIcon,
+  LogOut,
 } from "lucide-react";
 
 import { Avatar, AvatarFallback, AvatarImage } from "../ui/avatar";
+import useAuth from "../../features/auth/AuthContext";
+import { Button } from "../ui/button";
+import type { mobileMenuStateControl } from "./layout.types";
+import type { ComponentProps } from "react";
 
-export default function Header({
-  className = "",
-  isMobile,
-  isMobileMenuOpen,
-  setIsMobileMenuOpen,
-}: {
-  className?: string;
-  isMobile?: boolean;
-  isMobileMenuOpen?: boolean;
-  setIsMobileMenuOpen?: (value: boolean)=> void;
-}) {
+export default function Header({ mobileMenuState, ...props }: ComponentProps<"header"> & { mobileMenuState: mobileMenuStateControl }) {
+  const { logout } = useAuth();
   return (
     <>
-      <header className={className}>
-        {isMobile && setIsMobileMenuOpen && (
-          <button
+      <header {...props}>
+        {mobileMenuState.isMobile && (
+          <Button
+            variant="secondary"
             onClick={() => {
-              setIsMobileMenuOpen(!isMobileMenuOpen);
+              mobileMenuState.setOpen(!mobileMenuState.open);
             }}
           >
             <MenuIcon className="h-5 w-5" />
-          </button>
+          </Button>
         )}
 
         <div className="font-bold flex gap-2 items-center flex-1">
           Áttekintés{" "}
-          <button className="p-1 w-fit rounded-md bg-gray-200">
+          <Button variant="secondary" className="p-1 w-fit rounded-md">
             <EllipsisVerticalIcon size={20} />
-          </button>
+          </Button>
         </div>
         <div id="searchbar-wrapper" className="relative">
           <SearchIcon
@@ -48,13 +45,15 @@ export default function Header({
             className={`p-1 pl-8 rounded-md bg-gray-50 placeholder:text-gray-500 border-2 border-gray-300 focus:outline-none focus:ring-2 focus:ring-indigo-500`}
           />
         </div>
-        <button
+        <Button
           id="notification-button"
-          className="relative p-2 w-fit rounded-md"
+          className="relative rounded-md"
+          variant="ghost"
+          size="icon-lg"
         >
           <div className="notification-badge absolute top-1 right-2 bg-indigo-600 text-white rounded-full border-white border-2 w-3 h-3" />
-          <BellIcon size={28} />
-        </button>
+          <BellIcon/>
+        </Button>
         <Avatar className="h-10 w-10">
           <AvatarImage
             alt="Profile"
@@ -62,6 +61,14 @@ export default function Header({
           ></AvatarImage>
           <AvatarFallback>JD</AvatarFallback>
         </Avatar>
+
+        <Button
+          variant="secondary"
+          className="py-3 hover:bg-red-50 hover:text-red-600"
+          onClick={logout}
+        >
+          <LogOut /> {!mobileMenuState.isMobile && <span>Kijelentkezés</span>}
+        </Button>
       </header>
     </>
   );
