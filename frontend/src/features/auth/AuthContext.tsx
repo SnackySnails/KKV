@@ -1,19 +1,20 @@
 import {
   createContext,
+  useCallback,
   useContext,
   useEffect,
+  useMemo,
   useState,
   type ReactNode,
 } from "react";
-import { useNavigate } from "react-router-dom";
-import type { TokenResponse, User } from "./auth.types";
 import { authApi } from "./auth.api";
+import type { TokenResponse, User } from "./auth.types";
 
 interface AuthContextValue {
   user: User | null;
   token: string | null;
   isLoading: boolean;
-  isAuthenticated: () => boolean;
+  isAuthenticated: boolean;
   login: (data: TokenResponse) => Promise<void>;
   logout: () => void;
 }
@@ -25,17 +26,16 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [token, setToken] = useState<string | null>(() =>
     localStorage.getItem("access_token"),
   );
-
-  const [isLoading, setIsLoading] = useState<boolean>(true);
-  const navigate = useNavigate();
+  const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
-    let active = true;
+    let isActive = true;
 
     async function hydrateUser() {
       const savedToken = localStorage.getItem("access_token");
+
       if (!savedToken) {
-        if (active) {
+        if (isActive) {
           setUser(null);
           setIsLoading(false);
         }
@@ -44,77 +44,90 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
       try {
         const userData = await authApi.getMe();
-        if (active) {
+        if (isActive) {
           setToken(savedToken);
           setUser(userData);
         }
-      } catch {
+      } catch (error) {
+        console.error("Failed to hydrate user:", error);
         localStorage.removeItem("access_token");
-        if (active) {
+        if (isActive) {
           setToken(null);
           setUser(null);
         }
       } finally {
-        if (active) {
+        if (isActive) {
           setIsLoading(false);
         }
       }
     }
 
     hydrateUser();
+
+    function handleStorage(event: StorageEvent) {
+      if (event.key === "access_token") {
+        hydrateUser();
+      }
+    }
+
+    window.addEventListener("storage", handleStorage);
+
     return () => {
-      active = false;
+      isActive = false;
+      window.removeEventListener("storage", handleStorage);
     };
   }, []);
 
-  async function login(data: TokenResponse) {
-    const tokenValue = data.access_token;
-    localStorage.setItem("access_token", tokenValue);
-    setToken(tokenValue);
-
-    try {
-      const userData = await authApi.getMe();
-      setUser(userData);
-      navigate("/");
-    } catch (err) {
-      localStorage.removeItem("access_token");
-      setToken(null);
-      setUser(null);
-      throw err;
-    }
-  }
-
-  function logout() {
-    setUser(null);
-    setToken(null);
+  const clearSession = useCallback(() => {
     localStorage.removeItem("access_token");
-    navigate("/login");
-  }
+    setToken(null);
+    setUser(null);
+  }, []);
 
-  function isAuthenticated(): boolean {
-    return token != null && user != null;
-  }
+  const logout = useCallback(() => {
+    clearSession();
+  }, [clearSession]);
 
-  return (
-    <AuthContext.Provider
-      value={{
-        user,
-        token,
-        isLoading,
-        isAuthenticated,
-        login,
-        logout,
-      }}
-    >
-      {children}
-    </AuthContext.Provider>
+  const login = useCallback(
+    async (data: TokenResponse) => {
+      const tokenValue = data.access_token;
+      localStorage.setItem("access_token", tokenValue);
+      setToken(tokenValue);
+
+      try {
+        const userData = await authApi.getMe();
+        setUser(userData);
+      } catch (error) {
+        clearSession();
+        throw error;
+      }
+    },
+    [clearSession],
   );
+
+  const isAuthenticated = Boolean(token) && Boolean(user);
+
+  const value = useMemo<AuthContextValue>(
+    () => ({
+      user,
+      token,
+      isLoading,
+      isAuthenticated,
+      login,
+      logout,
+    }),
+    [user, token, isLoading, isAuthenticated, login, logout],
+  );
+
+  return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }
 
 export default function useAuth() {
-  const ctx = useContext(AuthContext);
-  if (!ctx) {
+  const context = useContext(AuthContext);
+
+  if (!context) {
     throw new Error("useAuth must be used inside an AuthProvider");
   }
-  return ctx;
+
+  return context;
 }
